@@ -52,6 +52,8 @@ text-shadow:.015em .015em 0 var(--k),.03em .03em 0 var(--k),.045em .045em 0 var(
 @media(max-width:599px){#names{gap:13px 16px}#names button{font-size:min(30px,7.6vw);min-height:50px;padding-block:.42em .34em}}
 @media(max-width:599px) and (max-height:710px){#names{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#names button{font-size:min(21px,5.3vw);padding-inline:0}}
 @media(min-width:600px){#names{grid-template-columns:repeat(4,minmax(0,1fr))}#names button{font-size:clamp(24px,5vmin,44px)}}
+/* small phones: keep the last screen's buttons clear of the speaker */
+@media(max-width:599px) and (max-height:680px){#scene:has(#claim){padding-bottom:84px}}
 #tiny{position:absolute;left:50%;translate:-50%;bottom:27%;width:max-content;max-width:min(270px,80vw);margin:0;padding:.35em .7em;background:var(--k);color:#fff;text-align:center;text-wrap:balance;font-size:14px;line-height:1.3}
 .row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
 .quiet{font-size:16px;box-shadow:none;border-width:3px;min-height:44px;padding:.5em .9em}
@@ -255,22 +257,22 @@ const intro=async()=>{at='intro';await gate();
   await to('bars',C.w);await say([['Wait',C.red]],'stretch',0);await wait(1400);
   await who()};
 const who=async()=>{at='who';
-  await to('tiles',C.pink);await say([['Are you',C.w],[_('ayYTDfTv6+Kj'),C.yel]],'tumble',60);
+  await to('tiles',C.pink);await say([['Are you',C.w],[_('r+LXybCjt67f'),C.yel]],'tumble',60);
   await wait(1700);
-  const a=await choose(_('Z1sKHAqj6f357NWQlsmtvvLp4oeZh45uZi9/eRkJUFcvZW4jPQ8fFEVd6K+q0kApKdqeq6On+qyJm4KVYXwuNkJSWkFTLXRtOioSGRsVouD0qrzH1dbJ4+i5t7GRjs/beSUuZmhaRlQFHSQsNzAFGx8CEOG25fvTgIKb36i+t/DC2acXfJpnMVV+UllcXjV1fzUrERgcFL+0oPL00pU='));
-  if(a==='n')return end([['OK, merry',C.w],['Christmas,',C.yel],['not',C.w],[_('x4qvoaiLj4Y='),C.pink]],C.blue);
-  await to('burst',C.yel);await say([['What,',C.w],['the',C.pink],[_('qeTRw8qtqaTl'),C.red]],'slam',90);await wait(500);
+  const a=await choose(_('gb3s5uC9x8fTyrP67KezlMjPxJ1zeWB0TAlZUwNnLj01Q0gZFxHx7q+7zoWQ/F5DU7z4sYmZ1LZjfWR/e1IQHFg0PDs5M1pXEAz08+H7vMrOjJrdv6in+cKfkZuLYDExYwMIXEJEKC5vewIGDR4b8eXk9vuc29XJ6uT9tbKQidrYP0HtloRJC39YNDMmMCtfRRMNC/Li+qWehtTeyPs='));
+  if(a==='n')return end([['OK, merry',C.w],['Christmas,',C.yel],['not',C.w],[_('bCESDvXg6uE='),C.pink]],C.blue);
+  await to('burst',C.yel);await say([['What,',C.w],['the',C.pink],[_('n9LH2cDTp77v'),C.red]],'slam',90);await wait(500);
   let b=await choose('<div class="row"><button id="tyes" value="y" style="background:var(--pink)">Yes</button><button id="tno" value="n">No</button></div>');
   if(b==='y')b=await check()?'y':'n';
-  if(b==='n')return end([['Merry',C.w],['Christmas,',C.yel],['the wrong',C.w],[_('PHEiPiUwOhE='),C.pink]],C.red);
+  if(b==='n')return end([['Merry',C.w],['Christmas,',C.yel],['the wrong',C.w],[_('I25LRUxXIzo='),C.pink]],C.red);
   await to('roll',C.red);stickers([['manger',17,12,27],['nstar',86,13,26]]);
-  await say([['Merry',C.w],['Christmas,',C.yel],['the right',C.w],[_('wYypu6K1gZw='),C.pink]],'drop',45);fanfare();confetti();await wait(2200);
+  await say([['Merry',C.w],['Christmas,',C.yel],['the right',C.w],[_('bCESDvXg6uE='),C.pink]],'drop',45);fanfare();confetti();await wait(2200);
   await to('bars',C.blue);await say([['We have',C.w],['a game',C.yel],['to play',C.pink]],'tumble',60);await wait(1500);
   await wheel()};
-const Q1=[_('fjrq4vL2xQ=='),_('AUVpYXF4Vg=='),_('ai4YHx3/'),_('SAwqJDgP'),_('HlpEQkdf'),_('dzMf8+X3'),_('B0Nve3VGRg=='),_('tfHTp62o'),_('rurQ0KWlv6w='),_('jsrw8s3Dwg=='),_('x4OhoLuPi4I='),_('ZiIYGhjj5w==')],Q2=_('RwMvIzUH');
+const Q1=[_('t/PRq62/vg=='),_('sPTW0KKpoQ=='),_('9bGVZGho'),_('ndnB2dfS'),_('ntrEwsff'),_('uPzesKSw'),_('+79jZ3lycg=='),_('6q6enJh/'),_('3JiGhpeXkXI='),_('HlpAQl1TMg=='),_('+LyQc2p4elE='),_('NnJIKigzNw==')],Q2=_('YCQGGBwY');
 const check=async()=>{
   await to('bars',C.blue);await say([['OK, just to',C.w],['make sure',C.yel]],'stretch',45);await wait(500);
-  put(_('xvq99LiOiIOEwyd/cmMDFnheXDCp0sATRxcaCfGq9fn7RC0tyOKkubO6iYnTlGBlaikhC1sM'));await wait(900);
+  put(_('59ue1Z9va2JrIgReVUJgdwc/PxGO8+PyqPb56NaL1tikJU5Mr8OHmJybamg0dUNEVQgCajxt'));await wait(900);
   const n=[...Q1],col=[C.yel,C.pink,C.w,C.red,'#ff9f3f','#a98bff'];for(let i=n.length;i>1;){const j=Math.random()*i--|0;[n[i],n[j]]=[n[j],n[i]]}
   const p=choose(`<div id="names">${n.map((x,i)=>`<button value="${x}" style="background:${col[i%6]};--r:${rnd(-3,3).toFixed(1)}deg">${x}</button>`).join('')}</div>`);
   [...$('names').children].forEach((e,i)=>{setTimeout(tick,i*90);A(e,[{transform:'scale(0) rotate(-40deg)'},{transform:'scale(1.2) rotate(6deg)',offset:.7},{transform:'none'}],{duration:380,delay:i*90,easing:'ease-out'}).then(()=>e.getAnimations().forEach(a=>a.cancel()))});
@@ -280,13 +282,13 @@ const end=async(l,c)=>{at='who';await to('roll',c);stickers([['pudding',88,12,20
 
 /* ---------- the wheel ---------- */
 const P=[
- {pic:'cricket',code:_('zZ61uIqAnouqYGJ3b01DTkRBCCQkPBMbOBQY4qrB+ek='),c:C.yel,w:[_('WQ0BDAtVOOLu'),_('B3NhNWhLTw=='),_('4K+Rj5k=')],big:[_('nMjCwdSY+6ep'),_('tMDU4r24sg=='),_('kt3vwcs=')],ink:[C.w,C.red,C.w]},
- {pic:'maths',code:_('qu3U182hsZKpi4yUhZdmZG9YRFpBXlw2Ly4LCQIDFBLt'),c:C.pink,w:[_('67+TkmUnQ2Bx'),_('otbGkPrfsaSg'),_('fSrr+f79')],big:[_('PmokJzZ6LB0C'),_('qt7emPKnubyo'),_('yp2+qrOC')],ink:[C.w,C.yel,C.w]},
- {pic:'slide',code:_('+7NnZWA3c0AAT3NhKSIqPgsdFwvl46788t/FydHbp6Ox'),c:C.blue,w:[_('MmZYKyJuLDMWGA=='),_('GnhTR1teWDY4ci0P'),_('DG0zbUBcSkQ='),_('aBgOBBY=')],big:[_('fCji4fS45snYxg=='),_('exnw5uT/+9ffk86u6K4='),_('s8Tbta299q2FmZk=')],ink:[C.w,C.yel,C.w]},
- {pic:'spud',code:_('WhwTCRsEGPf35uzCwtzA0b+nsL+xj4udmGdnZH5tVkVeUw=='),c:C.red,w:[_('+7xnfTB2'),_('aToAAhqlzuH10g=='),_('MENHSyE=')],big:[_('QQYtO3Y8'),_('EENna0EMcUguOw=='),_('94SOcGg=')],ink:[C.w,C.yel,C.w]},
- {pic:'sw',code:_('FyMvHAxHVWF7em8hCQIeFeno4OnlxsvDy5+nqrs='),c:C.w,w:[_('ajwYCxbyreDzxw=='),_('DV57blZBEGBbNjg=')],sub:_('FDxiTVwQVF8rbDc1QRwHHw6k6vzggNPH2Nnq'),big:[_('RhAkJzIWSQQfGw=='),_('B1RhYGhLCmZdTDI=')],ink:[C.yel,C.red],again:true},
- {pic:'cash',code:_('C099fUdeUldJNzY5MTMHHx0U9/o='),c:'#ff9f3f',w:[_('xIOupvmTiIOQ3GB4ZHVvSkhQ'),_('uduhqaW7s5ePgg=='),_('y6K8+YHHjIeTdGQ='),_('eh/v/ur68tTO')],big:[_('sfbdy+a+u7aH'),_('YAMVGxgM7+/1'),_('9ZedbWF/d2tDXg=='),_('ieD+t/+FzsHVtqY='),_('BWBiZX9NR19T')],ink:[C.w,C.yel,C.w,C.pink,C.w]},
- {pic:'sack',c:'#a98bff',code:_('x4atvaiWhJbUg2tofXVeYlFFSioqNT8NGw4VFvji4e2A0cHZ0OO8vrajq4iRiXFqeGB7TEJQUiQm'),w:[_('ic71477EjMDboqM='),_('CGdpNnNLWV9YLA=='),_('KFhAQlwwJDcq')],big:[_('DEt2bgFJD0VcJyA='),_('kP/xvsvDwdegpA=='),_('MkJWNCY6OjkQ')],ink:[C.w,C.yel,C.w]}];
+ {pic:'cricket',code:_('uumgq6e/s5i/l5dkcmJ+fVFWfVdJIz4oDQMNEVcu5Po='),c:C.yel,w:[_('JHBKWVxgAy8x'),_('D3t5PVBDVw=='),_('SgUnOTM=')],big:[_('KX1RXFtlCDI+'),_('SDwgdikMDg=='),_('QQ4+Ljo=')],ink:[C.w,C.red,C.w]},
+ {pic:'maths',code:_('Km1UV00hMRIpCwwUBRfm5O/YxNrB3ty2r66LiYKDlJJt'),c:C.pink,w:[_('SR0xPDtFIQYX'),_('xrKi9JaDnZiE'),_('yp2+qrOC')],big:[_('ZzMPHhmjx+T1'),_('75uZ3UlqZnFT'),_('dyAR9+D3')],ink:[C.w,C.yel,C.w]},
+ {pic:'slide',code:_('g8vv/ei/y8iYx4vpsbqihoOFn3NtazZ0SlddQSkjLzs5'),c:C.blue,w:[_('/6tnZnE7W0ZFRQ=='),_('mvjTx9ve2La48q2P'),_('XTxEHBMN5fU='),_('WysDGxs=')],big:[_('NWFdKC9xITATHw=='),_('4IKVgYGUZnhiOGtJDVU='),_('kuX41MLclcyiuLo=')],ink:[C.w,C.yel,C.w]},
+ {pic:'spud',code:_('fTv26ubrxdTSwcmhr6OtspqAlZxsYHZ+fUBCR1MyOyY7NA=='),c:C.red,w:[_('8rWcdCdv'),_('y5iirITHrIeTcA=='),_('luXt0c8=')],big:[_('gsXs5Lf/'),_('ksHp1cOO986suQ=='),_('3a6UnpY=')],ink:[C.w,C.yel,C.w]},
+ {pic:'sw',code:_('X2tXVFQP7amjoqfZwdrWraGguKGdjpOLcydvcnM='),c:C.w,w:[_('htDk5/LWicTf2w=='),_('BVZjZm5JCHhTTjA=')],sub:_('Aipwf2I+Rk1dGiUnbyI1DRhSGO7+ruH1zs+Y'),big:[_('8aeRjG95NG9KTA=='),_('DF98b1VAD2FYNz8=')],ink:[C.yel,C.red],again:true},
+ {pic:'cash',code:_('q+/d3ae+srepl5aZkZNnf310V1o='),c:'#ff9f3f',w:[_('puHIwJuxpr2y/oaehpdxZGpy'),_('WjgABgQYEvDu4Q=='),_('yaC+97/FjoGVdmY='),_('pMHFxNysqL6w')],big:[_('pOPOxpmzqKOw'),_('ocLa2tvNqK62'),_('2buBiYWbk3dvYg=='),_('gejmr/e9xtndzq4='),_('PFktPDQ0MBYI')],ink:[C.w,C.yel,C.w,C.pink,C.w]},
+ {pic:'sack',c:'#a98bff',code:_('HF1AQkVNUSFhKDYHAB4LNeT+5/XHzsrazqWouaWJlJrVimxmfThpSUNIdicsIiQ9DRsWE+/r5/Pz'),w:[_('x4CrofyCyoKZnG0='),_('i+T0uc7I3Njdrw=='),_('gvLm5PbqysnA')],big:[_('i8z37YDGjsbdoKE='),_('WjUHSAEZD+nq/g=='),_('bh4aCOL+/v3s')],ink:[C.w,C.yel,C.w]}];
 const N=P.length,S=360/N,xy=(r,d)=>{const a=(d-90)*Math.PI/180;return(250+r*Math.cos(a)).toFixed(1)+' '+(250+r*Math.sin(a)).toFixed(1)};
 const LY=(p,j)=>p.w.length>3?72+j*25:78+j*(p.sub?25:28), IC=p=>p.sub||p.w.length>3?36:48;
 const fitWheel=()=>document.querySelectorAll('#disc .t').forEach(t=>{t.style.fontSize='';const m=2*(250-t.getAttribute('y'))*Math.tan(S/2*Math.PI/180)-16;t.style.fontSize=Math.min(30,30*m/t.getComputedTextLength())+'px'});
@@ -335,7 +337,8 @@ const won=async p=>{shake(18);await to('burst',p.c);$('go').style.visibility='';
 // the last screen: this prize's code word, and what to do with it
 const reveal=async p=>{await to('tiles',p.c);stickers([[p.pic,16,14,26],['nstar',85,14,26]]);
   await say(p.code.split('|').map((t,i)=>[t,i%2?(p.c===C.w?C.red:C.w):p.c===C.yel?C.red:C.yel]),'slam',110);fanfare();confetti(110);await wait(700);
-  put(_('yfWg972JjYCJPCp8d2QGC1tdfWUtOT0KB1NGLOPj8LvWwdnEnqajt7/BnIDWuWV9dzlCXg5iVCI+IhkvFk0AFKLq/Pb3yIzK1bS677G0gp/cxS93MA=='));await wait(1500);
+  put(_('Um4pQAQCFA/wt7Pr/t+PlNKm9PK0soSFntg/W2p4eQRfWlAzZy06OAZKBRdfwuzi/oLLyZfpra2nqaCYn9aJaytxdUFOQxVFLD8jeDgPCwBVvqbgqQ=='));await wait(1500);
+  put('<p class="say" id="mind">Changed your mind (or just want to explore)?</p>');
   const w=await choose('<div class="row"><button class="quiet" id="more" value="spin">Spin again</button><button class="quiet" id="restart" value="start">Start again</button></div>');
   if(w==='spin')return back();
   spun=0;await to('burst',C.yel);scene.insertAdjacentHTML('afterbegin',FIRST);intro()};
